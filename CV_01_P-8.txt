@@ -1,0 +1,13 @@
+!pip install ultralytics
+from ultralytics import YOLO
+from google.colab import files
+import os
+
+uploaded = files.upload()
+image_path = list(uploaded.keys())[0]
+print("Uploaded image:", image_path)
+
+model = YOLO('yolov8s.pt')
+results = model(image_path)
+results[0].show()
+results[0].save(save_dir='results/')
